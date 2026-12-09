@@ -50,7 +50,7 @@
 | [macOS 12 이상](https://github.com/dandanlee/BREMEN/releases/latest/download/BREMEN-macOS-Setup.zip) · Apple Silicon 및 Intel | ZIP을 모두 풀고 `Install.command`를 실행합니다. |
 | [Windows 10·11](https://github.com/dandanlee/BREMEN/releases/latest/download/BREMEN-Windows-Setup.zip) · x64 | ZIP을 모두 풀고 `Install.cmd`를 실행합니다. [WebView2 Runtime](https://developer.microsoft.com/microsoft-edge/webview2/)이 필요합니다. |
 
-설치 파일을 고르기 어렵다면 [기기별 설치 안내](https://github.com/dandanlee/BREMEN/releases/latest/download/BREMEN-Install.html)를 받아 브라우저에서 여세요. GitHub의 **Code → Download ZIP**과 **Source code**에는 이 소개 자료만 들어 있습니다.
+설치 파일을 고르기 어렵다면 [기기별 설치 안내](https://github.com/dandanlee/BREMEN/releases/latest/download/BREMEN-Install.html)를 받아 브라우저에서 여세요. GitHub의 **Code → Download ZIP**과 **Source code**는 소스 열람용입니다. 설치할 때는 위의 운영체제별 파일을 선택하세요.
 
 1. 사용할 서비스의 [Codex CLI](https://developers.openai.com/codex/cli/) 또는 [Claude Code](https://code.claude.com/docs/en/setup)를 설치하고 구독 계정으로 로그인합니다.
 2. **BREMEN → 계정 연결**에서 계정을 확인합니다. 한 계정으로 시작할 수 있습니다. 모델 간 비교와 토론에는 사용 가능한 두 계정이 필요합니다.
@@ -67,7 +67,9 @@
 
 </details>
 
-## 사용 권리
+## 운영 소스와 사용 권리
+
+[최신 운영 소스 살펴보기](source/BUILD.md) · 공개 범위는 정식 배포판의 코드와 테스트입니다.
 
 공식 앱을 내려받아 개인 및 조직 업무에 사용할 수 있습니다. 브레멘 자체 코드와 디자인의 재사용·수정·재배포 권리는 제작자가 보유합니다. 다른 사람에게는 이 페이지를 공유해 주세요.
 

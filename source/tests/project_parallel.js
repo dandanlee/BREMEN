@@ -1,0 +1,50 @@
+"use strict";
+const assert=require("node:assert/strict");
+const {fixture}=require("./ui_dom");
+const ui=fixture(["app.js","workspace.js","screen-review.js","chat.js","projects.js","office-view.js"]);
+ui.scope.crypto=require("node:crypto").webcrypto;
+ui.scope.requests=[];
+ui.run(`
+  state={workRoles:[],threads:[],jobs:[],projects:[{id:"a",name:"가"},{id:"b",name:"나"}],groups:{},active:[],departments:[],profiles:[],skills:[],settings:{provider:"codex",limit:2}};
+  const dockOrder=()=>[];
+  sync=async()=>{};fetchConversation=async()=>{};goto=()=>{};updateComposer=()=>{};
+  chatProject="a";draft().text="가 요청";
+  var release;
+  chatServiceCommand=()=>new Promise(resolve=>{release=resolve});
+  rpc=async(method,params)=>{requests.push(params);return {thread:"first",job:"one"}};
+`);
+(async()=>{
+  const sending=ui.run("sendChat()");
+  ui.run('chatProject="b";draft().text="나 요청";release(false)');
+  await sending;
+  assert.ok(ui.scope.requests.every(p=>p.project==="a"),"an in-flight draft was sent to a different project");
+  assert.equal(ui.run("draft().text"),"나 요청");
+  assert.equal(ui.run("chatThread"),null);
+  assert.equal(ui.run("chatProject"),"b");
+  assert.equal(ui.run('chatDrafts.get("new-a")?.text'),"가 요청");
+  ui.run('chatProject="a";chatServiceCommand=async()=>false');
+  await ui.run("sendChat()");
+  assert.equal(ui.scope.requests.length,1);
+  assert.equal(ui.scope.requests[0].project,"a");
+  assert.equal(ui.scope.requests[0].command,"가 요청");
+  ui.run(`
+    state.projectActivity={projects:3,active:2,peak:2,overlapSeconds:12,since:Date.now()/1000,partial:false};
+    state.capacity=2;
+    state.active=[{job:"j"},{job:"k"}];
+    state.jobs=[{id:"q",thread:"x",number:1,command:"다음 작업",project:"a",status:"queued",done:0,count:1,approvals:0,
+      dispatchState:"queue"},{id:"r",thread:"y",number:2,command:"재시도",project:"b",status:"running",done:0,count:1,approvals:0,dispatchState:"retry"}];
+    renderJobs();
+  `);
+  const view=ui.document.querySelector("#screen");
+  assert.match(view.textContent,/동시 실행 시간/);
+  assert.match(view.textContent,/12초/);
+  assert.match(view.textContent,/배정 대기 1건/);
+  assert.match(view.textContent,/재시도 대기/);
+  assert.ok(view.querySelectorAll(".elapsed-time").some(n=>n.dataset.since));
+  ui.run("state.projectActivity={projects:2,active:0,peak:2,overlapSeconds:52,since:null,partial:true};state.jobs=[];state.active=[];renderJobs()");
+  assert.match(view.textContent,/52초/);
+  assert.match(view.textContent,/일부 구간/);
+  assert.ok(!view.querySelectorAll(".elapsed-time").some(n=>n.dataset.since));
+  assert.deepEqual(ui.errors,[]);
+  console.log("Project switch preserves drafts. Live and historical overlap, queue and retry labels passed.");
+})().catch(e=>{console.error(e);process.exitCode=1;});

@@ -1,0 +1,18 @@
+"use strict";
+const assert=require("node:assert/strict");
+const {fixture}=require("./ui_dom");
+const ui=fixture(["app.js","workspace.js","screen-review.js","chat.js","projects.js","office-view.js"]);
+const base={executionSeconds:321,waitingSeconds:5,modelCalls:2,retries:1,reworks:0,userActions:0};
+ui.scope.metrics=base;
+const panel=()=>ui.run("executionPanel({status:'done',metrics})").textContent;
+assert.doesNotMatch(panel(),/중단 내역/);
+base.timeouts=[{at:1700000000,attempt:1,message:"저장 후 진행 없음",elapsedSeconds:320,idleSeconds:300,toolSeconds:20,outputChars:12,savedChanges:2}];
+const detail=panel();
+for(const text of ["응답 시간 초과 1회","저장 후 진행 없음","받은 본문12자","중단 때 남은 변경2개"])assert.ok(detail.includes(text),detail);
+ui.run('resumeForm({id:"j",unconfirmedTools:["자료 · 기록"]})');
+assert.match(ui.run('contents.textContent'),/외부에서 확인한 실행 결과 \(필수\)/);
+assert.match(ui.run('contents.textContent'),/자료 · 기록/);
+ui.run('resumeForm({id:"j"})');
+assert.match(ui.run('contents.textContent'),/추가 지시 \(선택\)/);
+assert.deepEqual(ui.errors,[]);
+console.log("Timeout history, older records and external reconciliation labels passed.");

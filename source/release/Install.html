@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>BREMEN 설치</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#fafbfc;color:#182536;font:16px/1.65 -apple-system,BlinkMacSystemFont,"Malgun Gothic",sans-serif;word-break:keep-all}main,header div{max-width:660px;margin:auto;padding:0 24px}header{background:#172536;color:#fbf3df}header div{height:66px;display:flex;align-items:center;gap:12px;letter-spacing:2px}img{height:32px}h1{font-size:30px;letter-spacing:-.04em;margin:46px 0 8px}h2{font-size:18px;margin-top:28px}a{color:#17588b;text-underline-offset:4px}#get{display:inline-block;background:#173b60;color:white;padding:12px 20px;border-radius:7px;font-weight:650;text-decoration:none}li{margin:.45em 0}ol{padding-left:22px}footer{margin:30px 0;border-top:1px solid #ccd6e1;padding-top:16px;font-size:14px;color:#4d5e72}nav{display:flex;gap:18px;flex-wrap:wrap}[hidden]{display:none!important}
+</style>
+<header><div><img alt="" src="data:image/svg+xml;base64,MARK"><b>BREMEN</b></div></header>
+<main>
+<h1 id="title">브레멘 설치</h1>
+<p id="intro">Mac 또는 64비트 Windows에서 열어 주세요. 아래에서 직접 선택할 수도 있습니다.</p>
+<a hidden id="get">설치 파일 받기</a>
+<ol hidden id="steps"><li>다운로드한 ZIP 파일의 압축을 모두 풉니다.</li><li id="run"></li><li>설치 후에는 <b>BREMEN</b>으로 열어 주세요. 시작할 때 검증된 새 정식 버전을 확인합니다.</li></ol>
+<p id="limit"></p>
+<h2>다른 기기에 설치</h2>
+<nav><a id="mac" href="https://github.com/dandanlee/BREMEN/releases/latest/download/BREMEN-macOS-Setup.zip">Mac · Apple Silicon 및 Intel</a><a id="win" href="https://github.com/dandanlee/BREMEN/releases/latest/download/BREMEN-Windows-Setup.zip">Windows · 64비트</a></nav>
+<footer>공식 설치 파일과 업데이트는 GitHub 로그인 없이 받을 수 있습니다. 배포용 인증서가 없어 운영체제의 보안 확인이 표시될 수 있습니다. 회사 정책으로 차단되면 관리자에게 문의하세요.
+<p><a href="https://github.com/dandanlee/BREMEN/releases/latest">정식 버전과 파일 확인</a> · <a href="https://github.com/dandanlee/BREMEN#readme">설치 안내</a></p></footer>
+</main>
+<script>
+function detect(platform,ua,touch){
+  if(/Android|iPhone|iPad|iPod/i.test(ua)||(/Mac/i.test(platform)&&touch>1))return "";
+  if(/Win/i.test(platform))return "win";
+  if(/Mac/i.test(platform))return "mac";
+  return "";
+}
+const chosen=detect(navigator.userAgentData?.platform||navigator.platform,navigator.userAgent,navigator.maxTouchPoints);
+const el=id=>document.getElementById(id);
+if(chosen){
+  const mac=chosen==="mac",name=mac?"Mac":"Windows";
+  el("title").textContent=name+"용 브레멘 설치";
+  el("intro").textContent="현재 기기에 맞는 설치 파일을 선택했습니다. Python은 포함되어 있습니다.";
+  el("get").href=el(chosen).href;el("get").textContent=name+" 설치 파일 받기";el("get").hidden=false;
+  el("steps").hidden=false;
+  el("run").textContent=mac?"BREMEN 폴더에서 Install.command를 엽니다. 설치 후 사용자 응용 프로그램 폴더가 열립니다.":"BREMEN 폴더에서 Install.cmd를 엽니다. 시작 메뉴에 실행 아이콘이 추가됩니다.";
+  el("limit").textContent=mac?"macOS 12 이상을 대상으로 합니다. Apple 공증 전 시험 배포입니다.":"Windows 10·11 x64와 Edge WebView2가 필요합니다. 내장 터미널과 Mac 전용 실행 검사는 지원하지 않습니다.";
+}
+</script>
+</html>

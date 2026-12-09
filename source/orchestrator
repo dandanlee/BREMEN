@@ -1,0 +1,13 @@
+#!/bin/sh
+set -eu
+office_root=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
+if [ -f "$office_root/../office/console.py" ] && [ ! -f "$office_root/office/console.py" ]; then
+  cd "$office_root/.."
+elif [ ! -f "$office_root/office/console.py" ] && [ -d "$office_root/BREMEN.app/Contents/Resources/office" ]; then
+  cd "$office_root/BREMEN.app/Contents/Resources"
+elif [ ! -f "$office_root/office/console.py" ] && [ -d "$office_root/Orchestrator.app/Contents/Resources/office" ]; then
+  cd "$office_root/Orchestrator.app/Contents/Resources"
+else
+  cd "$office_root"
+fi
+exec python3 -B -m office.console "$@"

@@ -1,0 +1,24 @@
+{
+  "name": "BREMEN",
+  "short_name": "BREMEN",
+  "start_url": "../index.html",
+  "display": "browser",
+  "icons": [
+    {
+      "src": "bremen-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "bremen-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "bremen-square-1024.png",
+      "sizes": "1024x1024",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

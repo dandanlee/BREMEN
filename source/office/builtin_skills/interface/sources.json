@@ -1,0 +1,16 @@
+[
+  {
+    "name": "unslop",
+    "url": "https://github.com/heydamir/unslop",
+    "commit": "8091f22aaf303843caf45528541f746b4767e3de",
+    "files": 17,
+    "zipSHA256": "8e6ac50e7f72e6261c6396d72072119e70c1098f338b9d668504f5116b13dd04"
+  },
+  {
+    "name": "ui-ux-pro-max",
+    "url": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill",
+    "commit": "81926e821c58e2fd2072db285ff21ae68c19d01f",
+    "files": 88,
+    "zipSHA256": "64affb7ec4e54b8bac0ef78122961c9c592f5d28920ad29e450ac2efb934f956"
+  }
+]

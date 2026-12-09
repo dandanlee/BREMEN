@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; manifest-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; frame-src 'none'">
+  <title>BREMEN</title>
+  <meta name="application-name" content="BREMEN">
+  <meta name="theme-color" content="#182333">
+  <link rel="icon" href="favicon.ico" sizes="16x16 32x32 64x64">
+  <link rel="icon" href="brand/bremen-32.png" type="image/png" sizes="32x32">
+  <link rel="icon" href="brand/bremen-192.png" type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href="brand/bremen-180.png" sizes="180x180">
+  <link rel="manifest" href="brand/site.webmanifest">
+  <link rel="stylesheet" href="office.css">
+  <link rel="stylesheet" href="chat.css">
+  <link rel="stylesheet" href="projects.css">
+  <link rel="stylesheet" href="office-view.css">
+  <link rel="stylesheet" href="vendor/xterm/xterm.css">
+  <link rel="stylesheet" href="terminal.css">
+  <link rel="stylesheet" href="workspace-layout.css">
+  <link rel="stylesheet" href="typography.css">
+  <link rel="stylesheet" href="studio.css">
+  <link rel="stylesheet" href="settings.css">
+</head>
+<body>
+<div class="shell">
+  <aside id="workspaceRail" class="sidebar" aria-label="워크스페이스 탐색">
+    <button class="wordmark" id="homeButton" aria-label="BREMEN 업무 대화로 돌아가기"><i class="brand-mark" aria-hidden="true"></i><span>BREMEN<small id="appVersion"></small></span></button>
+    <button class="new-chat" id="newTask"><i data-icon="plus"></i><span>새 대화</span></button>
+    <button class="dot-thread nav" data-page="jobs"><i data-icon="list"></i><span>업무 기록</span></button>
+    <div class="thread-nav"><div id="threadList"></div></div>
+    <div id="railQuota" class="rail-quota" hidden></div>
+    <div class="identity">
+      <button type="button" id="sideAuth" class="identity-label" aria-label="계정 연결 확인 중" title="계정 연결 확인 중">연결 상태<span aria-hidden="true"></span></button>
+      <button type="button" id="workspaceMenuButton" class="workspace-gear" aria-label="워크스페이스 메뉴" title="워크스페이스 메뉴" aria-expanded="false" aria-controls="workspaceMenu"><i data-icon="gear"></i></button>
+      <nav id="workspaceMenu" class="workspace-menu" aria-label="업무 관리" hidden>
+        <button data-page="settings" class="nav"><i data-icon="tune"></i><span>운영 설정</span></button>
+        <button data-page="skills" class="nav"><i data-icon="skill"></i><span>스킬 보관함</span></button>
+      </nav>
+    </div>
+    <footer class="maker-credit">제작자 <strong>DD</strong></footer>
+  </aside>
+  <div id="railDivider" class="pane-grip" role="separator" aria-orientation="vertical" aria-label="사이드바 너비" aria-controls="workspaceRail" tabindex="0"></div>
+  <main>
+    <header class="main-head"><nav class="spaces" aria-label="작업 공간">
+      <button id="deskTab" aria-controls="screen" aria-pressed="true">대화</button>
+      <button id="officeTab" aria-controls="officePanel" aria-pressed="false"><i data-icon="floor"></i>사무실</button>
+    </nav><div class="head-title"><h1 id="pageTitle">업무 대화</h1><p id="pageSub"></p></div><div id="projectActions"></div><button id="statusToggle" class="status-toggle" aria-controls="statusPanel" aria-expanded="false"><i data-icon="layer"></i>업무 현황</button></header>
+    <section id="screen" aria-label="업무 공간"><div class="empty">업무 엔진을 연결하고 있습니다.</div></section>
+    <section id="officePanel" class="office-dock" aria-label="사무실" hidden>
+    <div class="dock-header"><div class="dock-heading"><button id="dockOrganization" type="button">직무별 스킬 <i data-icon="arrow" aria-hidden="true"></i></button></div><div class="row"><button class="tracking dock-edit" id="dockEdit" aria-pressed="false">배치 편집</button><span class="engine"><i class="dot" id="engineDot"></i><span id="engineText">연결 중</span></span></div></div>
+    <div class="office-content"><div id="dockBody" class="dock-body"><p class="fine">업무 현황을 불러오고 있습니다.</p></div>
+    <section id="sidebarResources" class="sidebar-resources" aria-label="리소스와 사용량">
+      <section id="hardwarePanel" class="hardware-panel" aria-label="이 Mac의 CPU, 메모리, GPU"></section>
+    </section>
+    </div></section>
+  </main>
+  <div id="statusDivider" class="pane-grip" role="separator" aria-orientation="vertical" aria-label="업무 현황 너비" aria-controls="statusPanel" tabindex="0" hidden></div>
+  <aside id="statusPanel" aria-label="업무 현황" hidden>
+    <header><h2>업무 현황</h2><button id="statusClose" aria-label="업무 현황 닫기">닫기</button></header>
+    <div id="statusBody"></div>
+  </aside>
+</div>
+<dialog id="modal"><div id="modalBody"></div></dialog>
+<div id="toast" role="status"></div>
+<script src="floor.js"></script><script src="workrooms.js"></script><script src="office-view.js"></script><script src="app.js"></script><script src="dock.js"></script><script src="screen-review.js"></script><script src="chat.js"></script><script src="workspace.js"></script><script src="vendor/xterm/xterm.js"></script><script src="terminal-edit.js"></script><script src="terminal.js"></script><script src="hardware.js"></script><script src="projects.js"></script><script src="connections.js"></script>
+<script src="mcp.js"></script><script src="studio.js"></script><script src="workspace-layout.js"></script>
+</body>
+</html>

@@ -1,0 +1,23 @@
+"use strict";
+const assert=require("node:assert/strict"),{fixture}=require("./ui_dom");
+const f=fixture(["app.js","chat.js","projects.js"]),t={id:"one",title:"긴 한글 대화 이름",number:1,project:null,status:"done"};
+f.scope.example={threads:[t],projects:[],jobs:[],deletedThreads:[]};
+f.run('state=example;goto=()=>{};sync=async()=>renderThreadList();renderThreadList();');
+const calls=[];
+f.scope.rpc=async(method,p)=>{calls.push([method,p]);if(method==="threadManage"){if(p.action==="pin")t.pinned=true;if(p.action==="unpin")t.pinned=false;if(p.action==="rename")t.title=p.title;}return {};};
+(async()=>{
+  let trigger=f.document.querySelector(".thread-more");await trigger.click();
+  let menu=f.document.querySelector(".thread-menu");assert.equal(menu.getAttribute("role"),"menu");
+  assert.deepEqual(menu.querySelectorAll("button").map(n=>n.textContent),["상단에 고정","이름 변경","프로젝트 이동","삭제"]);
+  assert.equal(f.document.activeElement,menu.children[0]);
+  await menu.fire("keydown",{key:"ArrowUp"});assert.equal(f.document.activeElement,menu.children[3]);
+  await menu.fire("keydown",{key:"Escape"});assert.equal(f.document.querySelector(".thread-menu"),null);assert.equal(f.document.activeElement,trigger);
+  await trigger.click();menu=f.document.querySelector(".thread-menu");await menu.children[0].click();
+  assert.equal(calls[0][1].action,"pin");assert.ok(f.document.querySelector("#threadList").textContent.includes("고정된 대화"));
+  trigger=f.document.querySelector(".thread-more");await trigger.click();menu=f.document.querySelector(".thread-menu");assert.equal(menu.children[0].textContent,"고정 해제");await menu.children[1].click();
+  const input=f.document.querySelector("#modalBody").querySelector("input");input.value="바꾼 제목";
+  const save=f.document.querySelector("#modalBody").querySelectorAll("button").find(n=>n.textContent==="저장");await save.click();
+  assert.equal(calls[1][1].title,"바꾼 제목");assert.ok(f.document.querySelector("#threadList").textContent.includes("바꾼 제목"));
+  assert.ok(f.document.querySelector(".thread-trash-link"));
+  console.log("Thread menu actions, keyboard focus, pinning and rename interaction passed.");
+})().catch(e=>{console.error(e);process.exitCode=1;});
