@@ -1,0 +1,12 @@
+.shell{grid-template-columns:var(--rail-width,clamp(150px,16.6vw,248px)) auto minmax(0,1fr) auto var(--office-width,clamp(230px,25.6vw,396px))}
+.shell>[hidden]{display:none}
+.pane-grip{width:5px;position:relative;z-index:2;cursor:col-resize;touch-action:none;background:var(--line)}
+.pane-grip:before{content:"";position:absolute;inset:0 -2px}
+.pane-grip:hover,.pane-grip:focus-visible,.resizing .pane-grip:active{background:#365570}
+.resizing,.resizing *{cursor:col-resize!important;user-select:none}
+#workspaceRail{grid-column:1}#railDivider{grid-column:2}.shell>main{grid-column:3;min-width:0}#officeDivider{grid-column:4}#officePanel{grid-column:5}
+.shell>main,.shell>aside,.pane-grip{grid-row:1}
+.main-head{padding-inline:clamp(8px,1.4vw,22px);gap:9px}.head-title{min-width:0}
+#projectActions{margin-left:auto}
+.dock-heading {display:grid;align-content:center;justify-items:start;gap:3px;min-width:0}
+.dock-heading h2 {margin:0}

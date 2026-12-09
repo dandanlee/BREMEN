@@ -1,0 +1,29 @@
+/* The page, sections, fields and supporting copy use one scale across the workspace. */
+:root {
+  --type-page:24px; --type-section:20px; --type-subsection:17px;
+  --type-label:15px; --type-body:14px; --type-control:13px; --type-note:12px;
+}
+body {font-size:var(--type-body)}
+.head-title h1 {font-size:var(--type-page);line-height:1.25}
+:is(#screen,#modalBody) h2 {font-size:var(--type-section);line-height:1.35}
+:is(#screen,#modalBody) h3 {font-size:var(--type-subsection);line-height:1.4}
+:is(#screen,#modalBody) h4 {font-size:var(--type-label);line-height:1.45}
+:is(#screen,#modalBody) :is(.fine,.hint,.quota-note,.service-note,.routing-head,.routing-label small) {font-size:var(--type-note)}
+#screen :is(.service-name,.routing-label strong),#modalBody .formbody strong {font-size:var(--type-label)}
+#screen :is(.service-account-name) {font-size:var(--type-body)}
+.settings :is(button,select) {font-size:var(--type-control)}
+.settings .field>span {font-size:var(--type-body)}
+.hq-settings .task-route .field>span {font-size:var(--type-note)}
+#screen .welcome h2 {font-size:var(--type-section)}
+.thread-nav h2,.dock-header h2 {font-size:var(--type-subsection);font-weight:680}
+.dock-section-head h3,.room-title h3,.office-section-title h3,.office-work h3,.hardware-head h3,.quota-head h3 {font-size:var(--type-label)}
+.dock-toggle,.sidebar-resources .dock-toggle {font-size:var(--type-label)}
+:is(#screen,#modalBody) .message-body {font-size:var(--type-body)}
+:is(#screen,#modalBody) .message-body :is(h1,h2,h3,h4,h5,h6) {margin:12px 0 5px;font-weight:680;line-height:1.45;color:var(--ink)}
+:is(#screen,#modalBody) .message-body :first-child {margin-top:0}
+:is(#screen,#modalBody) .message-body h1 {font-size:20px}
+:is(#screen,#modalBody) .message-body h2 {font-size:19px}
+:is(#screen,#modalBody) .message-body h3 {font-size:18px}
+:is(#screen,#modalBody) .message-body h4 {font-size:17px}
+:is(#screen,#modalBody) .message-body h5 {font-size:16px}
+:is(#screen,#modalBody) .message-body h6 {font-size:15px}
